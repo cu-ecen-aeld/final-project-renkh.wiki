@@ -2,13 +2,20 @@
 
 The goal of this project is to create a Yocto image for the AAEON box that supports NVIDIA Jetson, ROS2 and has the ability to send local updates to the box using RAUC. The motivation for this project is to create a Linux distribution that supports NVIDIA L4T Tegra drivers which includes the kernel image, bootloader, and NVIDIA drivers without needing to install NVIDIA's provided SDK. Using Yocto, I can leverage the system features of Jetson AGX Xavier but also have the flexibility to add my own applications and send updates to the box. In short, I'm hoping to use this exercise to learn how to develop a Yocto image for "unsupported" hardware. The AAEON box is the closest hardware I have to running Jetson, but the goal is to get it working on Syslogic or NVIDIA Jetson AGX Xavier Developer Kit which is hard to come by.
 
-![meta-layers](wiki/img/meta-layers.png)
+![meta-layers.png](https://github.com/cu-ecen-aeld/final-project-renkh/blob/master/img/meta-layers.png)
 
 ## Target Build System
 
 AAEON BOXER-8240AI - Embedded BOX PC with AGX Xavier. Link to the website https://www.aaeon.com/en/p/ai-embedded-box-pc-nvidia-jetson-agx-xavier-boxer-8240ai 
 
-I am planning to enable all of the I/O ports.
+Supports:
+* 512-core Volta GPU with Tensor Cores
+* RJ-45 x 4 for PoE (802.11af, total 60W)
+* DB-9 x 1 for RS-232/422/485, CANBUS x 1
+* 40-pin header, Mic in and Line out
+* M.2 E key, M key and SATA storage
+
+meta-tegra layer does not support the AAEON box so tweaks to the BSP layer is required. I am targeting the **mickeldore** release branch with [L4T R35.3.1/JetPack 5.1.1](https://github.com/OE4T/meta-tegra/wiki/JetPack-5.1.1-L4T-R35.3.1-Notes) for this project.
 
 ## Open Source Projects Used
 
@@ -42,7 +49,9 @@ I am planning to enable all of the I/O ports.
 
 ## New Content
 
-N/A
+Updating the kernel and the bootloader
+
+One of the bigger challenges with the meta-tegra layer will be updating the device across different release branches. The process requires reflashing the bootloader between new releases of L4T because of various inter-dependencies between the bootloader, the kernel, and library components. Because of this, partitioning of the device is likely and is not easily supported by RAUC without some work. One major downside to this is breaking the A/B update mechanism of RAUC. There is a brief period of time when reflashing the device, that a sudden power cut or loss of data can cause the device to "brick" or be left in an unknown state. I will not be solving that in this project but will use this as a learning opportunity to document good strategies and any possible pitfalls.
 
 ## Shared Material
 
