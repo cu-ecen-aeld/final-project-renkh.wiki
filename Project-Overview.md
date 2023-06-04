@@ -6,6 +6,10 @@ The goal of this project is to create a Yocto image for the AAEON box that suppo
 
 ## Target Build System
 
+Yocto
+
+## Hardware Platform
+
 AAEON BOXER-8240AI - Embedded BOX PC with AGX Xavier. Link to the website https://www.aaeon.com/en/p/ai-embedded-box-pc-nvidia-jetson-agx-xavier-boxer-8240ai 
 
 Supports:
@@ -16,6 +20,11 @@ Supports:
 * M.2 E key, M key and SATA storage
 
 meta-tegra layer does not support the AAEON box so tweaks to the BSP layer is required. I am targeting the **mickeldore** release branch with [L4T R35.3.1/JetPack 5.1.1](https://github.com/OE4T/meta-tegra/wiki/JetPack-5.1.1-L4T-R35.3.1-Notes) for this project.
+
+I am planning to support this board by using the **mickeldore** release branch and tweaking the BSP layers to support AAEON. This is possible because:
+
+* AAEON supports NVIDIA AGX Xavier - which is one of the supported releases for **mickeldore** branch. 
+* AAEON box is also similar to the supported boards like **Jetson AGX Xavier development kit**, i.e, similar processing components, I/O interfaces and ports, and L4T software support. 
 
 ## Open Source Projects Used
 
