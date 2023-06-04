@@ -61,6 +61,8 @@ N/A
 
 Yocto Repository will be hosted at https://github.com/cu-ecen-aeld/final-project-renkh
 
+Link to the Schedule page: https://github.com/users/renkh/projects/1/views/1?groupedBy%5BcolumnId%5D=45831270
+
 ## Team project members:
 
 Renat Khalikov - all
