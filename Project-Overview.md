@@ -1,6 +1,6 @@
 ## Overview
 
-The goal of this project is to create a Yocto image for the AAEON box that supports NVIDIA Jetson, ROS2 and has the ability to send local updates to the box using RAUC. The motivation for this project is to create a Linux distribution that supports NVIDIA L4T Tegra drivers which includes the kernel image, bootloader, and NVIDIA drivers without needing to install NVIDIA's provided SDK. Using Yocto, I can leverage the system features of Jetson AGX Xavier but also have the flexibility to add my own applications and send updates to the box. In short, I'm hoping to use this exercise to learn how to develop a Yocto image for "unsupported" hardware. The AAEON box is the closest hardware I have to running Jetson, but the goal is to get it working on Syslogic or NVIDIA Jetson AGX Xavier Developer Kit which is hard to come by.
+The goal of this project is to create a Yocto image for the AAEON box that supports NVIDIA Jetson. The motivation for this project is to create a Linux distribution that supports NVIDIA L4T Tegra drivers which includes the kernel image, bootloader, and NVIDIA drivers without needing to install NVIDIA's provided SDK. Using Yocto, I can get the customization and flexibility to have full control of the build process, integration with larger Yocto ecosystem to add packages like meta-ros and meta-rauc, as well as having a well-defined system that is easily up-gradable and maintainable. In short, I'm hoping to use this exercise to learn how to develop a Yocto image for "unsupported" hardware. The AAEON box is the closest hardware I have to running Jetson, but the goal is to get it working on Syslogic or NVIDIA Jetson AGX Xavier Developer Kit which is hard to come by.
 
 ![meta-layers.png](https://github.com/cu-ecen-aeld/final-project-renkh/blob/master/img/meta-layers.png)
 
@@ -32,8 +32,6 @@ I am planning to support this board by using the **mickeldore** release branch a
 ## Open Source Projects Used
 
 * https://github.com/OE4T/meta-tegra
-* https://github.com/ros/meta-ros
-* https://github.com/rauc/meta-rauc
 
 ## Previously Discussed Assignments
 
@@ -78,3 +76,6 @@ Link to the Schedule page: https://github.com/users/renkh/projects/1/views/1?gro
 ## Team project members:
 
 Renat Khalikov - all
+
+## Future Work
+Adding meta-ros and meta-rauc layers.
