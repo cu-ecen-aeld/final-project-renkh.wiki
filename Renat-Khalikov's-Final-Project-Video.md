@@ -2,7 +2,7 @@
 This page provide's an overview of Renat Khalikov's contribution to the AESD Final Project
 
 ## Video Outline
-See <TODO: insert link to video>
+See [link to video>](https://drive.google.com/file/d/19-C-Ah-Y7VvSHZzEyvTBGckELAd3xXiQ/view?usp=sharing)
 
 The video demonstrates:
 
